@@ -249,7 +249,7 @@ s.style.transform='rotateX('+(-y*24).toFixed(1)+'deg) rotateY('+(x*36).toFixed(1
 </style>
 <button id="ai-btn" aria-label="Открыть ИИ-консультанта"><span class="dot"></span>ИИ-консультант</button>
 <div id="ai-box" role="dialog" aria-label="ИИ-консультант DAS Spa">
-<div id="ai-head"><img src="img/emblem.jpg" alt=""><div><b>Айя — консультант DAS Spa</b><small>● онлайн 24/7</small></div><button id="ai-close" aria-label="Закрыть">×</button></div>
+<div id="ai-head"><img src="img/emblem.jpg" alt=""><div><b>Бота — консультант DAS Spa</b><small>● онлайн 24/7</small></div><button id="ai-close" aria-label="Закрыть">×</button></div>
 <div id="ai-log"></div>
 <div id="ai-chips"></div>
 <form id="ai-form"><label for="ai-in" style="position:absolute;left:-9999px">Ваш вопрос</label><input id="ai-in" placeholder="Спросите о массаже, бане, цене…" autocomplete="off"><button aria-label="Отправить">➤</button></form>
@@ -289,7 +289,7 @@ function answer(q){var l=q.toLowerCase();for(var i=0;i<K.length;i++)for(var j=0;
 function ask(q){if(!q.trim())return;add(esc(q),'me');var t=add('<span class="typing"><i></i><i></i><i></i></span>','bot');
  setTimeout(function(){t.innerHTML=answer(q);log.scrollTop=log.scrollHeight;},700+Math.random()*500);}
 var c=document.getElementById('ai-chips');chips.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){ask(x)};c.appendChild(b);});
-function open(){box.classList.add('open');if(!started){started=true;add('Здравствуйте! Я Айя, консультант DAS Spa 🌸\nПодскажу цены, подберу массаж или расскажу про баню. Что вас интересует?','bot');}inp.focus();}
+function open(){box.classList.add('open');if(!started){started=true;add('Здравствуйте! Я Бота, консультант DAS Spa 🌸\nПодскажу цены, подберу массаж или расскажу про баню. Что вас интересует?','bot');}inp.focus();}
 document.getElementById('ai-btn').onclick=function(){box.classList.contains('open')?box.classList.remove('open'):open();};
 document.getElementById('ai-close').onclick=function(){box.classList.remove('open');};
 document.getElementById('ai-form').onsubmit=function(e){e.preventDefault();ask(inp.value);inp.value='';};
